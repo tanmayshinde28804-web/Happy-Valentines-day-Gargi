@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gargi, Will You Be My Valentine? ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #ff4e8a, #ff69b4, #ff85c1, #ffb6d9);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+}
+
+/* Animated pink background */
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Big transparent hearts */
+.bg-heart {
+    position: absolute;
+    font-size: 120px;
+    color: rgba(255,255,255,0.15);
+    animation: floatBig 20s linear infinite;
+}
+
+@keyframes floatBig {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-10vh) rotate(360deg); }
+}
+
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    color: #ff1493;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff85c1; }
+    to { text-shadow: 0 0 25px #ff1493; }
+}
+
+p {
+    margin-bottom: 30px;
+    font-size: 18px;
+    color: #555;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes {
+    background: #ff1493;
+    color: white;
+}
+
+.no {
+    background: #ffc0cb;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Small floating hearts */
+.small-heart {
+    position: absolute;
+    color: #ffffff;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.success {
+    font-size: 22px;
+    color: #ff1493;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// Create big background hearts
+for (let i = 0; i < 12; i++) {
+    let bigHeart = document.createElement("div");
+    bigHeart.classList.add("bg-heart");
+    bigHeart.innerHTML = "❤";
+    bigHeart.style.left = Math.random() * 100 + "%";
+    bigHeart.style.animationDuration = (15 + Math.random() * 10) + "s";
+    bigHeart.style.fontSize = (80 + Math.random() * 100) + "px";
+    document.body.appendChild(bigHeart);
+}
+
+// Create small floating hearts
+function createSmallHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("small-heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createSmallHeart, 400);
+</script>
+
+<div class="container" id="card">
+    <h1>Will You Be My Valentine, Gargi? 💖</h1>
+    <p>You make my world brighter every single day.</p>
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn" onmouseover="moveButton()">No 🙈</button>
+</div>
+
+<script>
+function sayYes() {
+    document.getElementById("card").innerHTML =
+        "<div class='success'>Gargi 💕 You just made me the happiest person alive! 💖✨</div>";
+}
+
+function moveButton() {
+    const button = document.getElementById("noBtn");
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 300 - 150;
+    button.style.position = "relative";
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
